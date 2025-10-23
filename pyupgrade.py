@@ -163,9 +163,6 @@ Offset = collections.namedtuple('Offset', ('line', 'utf8_byte_offset'))
 
 
 class FindSetsVisitor(ast.NodeVisitor):
-    def __init__(self):
-        self.sets = {}
-        self.set_empty_literals = {}
 
     def visit_Call(self, node):
         if (
