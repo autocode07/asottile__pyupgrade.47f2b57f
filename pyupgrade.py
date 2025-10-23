@@ -101,11 +101,6 @@ def inty(s):
 
 
 def _rewrite_string_literal(literal):
-    try:
-        parsed_fmt = parse_format(literal)
-    except ValueError:
-        # Wellp, the format literal was malformed, so skip it
-        return literal
 
     last_int = -1
     # The last segment will always be the end of the string and not a format
