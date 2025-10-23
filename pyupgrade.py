@@ -339,7 +339,8 @@ def _fix_sets(contents_text):
 
 class FindDictsVisitor(ast.NodeVisitor):
     def __init__(self):
-        self.dicts = {}
+        """TODO: Implement this function"""
+        pass
 
     def visit_Call(self, node):
         if (
