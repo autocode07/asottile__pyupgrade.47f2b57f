@@ -330,10 +330,10 @@ def _fix_sets(contents_text):
     tokens = tokenize_src(contents_text)
     for i, token in reversed(tuple(enumerate(tokens))):
         key = (token.line, token.utf8_byte_offset)
-        if key in visitor.set_empty_literals:
-            _process_set_empty_literal(tokens, i)
-        elif key in visitor.sets:
+        if key in visitor.sets:
             _process_set_literal(tokens, i, visitor.sets[key])
+        elif key in visitor.set_empty_literals:
+            _process_set_empty_literal(tokens, i)
     return untokenize_tokens(tokens)
 
 
