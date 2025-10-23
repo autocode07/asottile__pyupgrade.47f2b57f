@@ -442,27 +442,8 @@ def _fix_unicode_literals(contents_text, py3_only):
 
 
 def fix_file(filename, args):
-    with open(filename, 'rb') as f:
-        contents_bytes = f.read()
-
-    try:
-        contents_text_orig = contents_text = contents_bytes.decode('UTF-8')
-    except UnicodeDecodeError:
-        print('{} is non-utf-8 (not supported)'.format(filename))
-        return 1
-
-    contents_text = _fix_dictcomps(contents_text)
-    contents_text = _fix_sets(contents_text)
-    contents_text = _fix_format_literals(contents_text)
-    contents_text = _fix_unicode_literals(contents_text, args.py3_only)
-
-    if contents_text != contents_text_orig:
-        print('Rewriting {}'.format(filename))
-        with io.open(filename, 'w', encoding='UTF-8') as f:
-            f.write(contents_text)
-        return 1
-
-    return 0
+    """TODO: Implement this function"""
+    pass
 
 
 def main(argv=None):
