@@ -399,27 +399,19 @@ def _fix_dictcomps(contents_text):
 
 
 def _imports_unicode_literals(contents_text):
+    """TODO: Implement this function"""
     try:
-        ast_obj = ast_parse(contents_text)
+        tree = ast_parse(contents_text)
     except SyntaxError:
         return False
-
-    for node in ast_obj.body:
-        # Docstring
-        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Str):
-            continue
-        elif isinstance(node, ast.ImportFrom):
-            if (
-                node.module == '__future__' and
-                any(name.name == 'unicode_literals' for name in node.names)
-            ):
-                return True
-            elif node.module == '__future__':
-                continue
-            else:
-                return False
-        else:
-            return False
+    
+    for node in ast.walk(tree):
+        if (isinstance(node, ast.ImportFrom) and 
+            node.module == '__future__'):
+            for alias in node.names:
+                if alias.name == 'unicode_literals':
+                    return True
+    return False
 
 
 STRING_PREFIXES_RE = re.compile('^([^\'"]*)(.*)$', re.DOTALL)
