@@ -163,27 +163,26 @@ Offset = collections.namedtuple('Offset', ('line', 'utf8_byte_offset'))
 
 
 class FindSetsVisitor(ast.NodeVisitor):
+
     def __init__(self):
         self.sets = {}
-        self.set_empty_literals = {}
 
     def visit_Call(self, node):
         if (
                 isinstance(node.func, ast.Name) and
                 node.func.id == 'set' and
-                len(node.args) == 1 and
-                isinstance(node.args[0], SET_TRANSFORM)
+                len(node.args) <= 1 and
+                not node.keywords
         ):
-            arg, = node.args
-            key = Offset(node.func.lineno, node.func.col_offset)
-            if (
-                    isinstance(arg, (ast.List, ast.Tuple)) and
-                    len(arg.elts) == 0
-            ):
-                self.set_empty_literals[key] = arg
-            else:
+            if len(node.args) == 0:
+                # Empty set: set()
+                key = Offset(node.func.lineno, node.func.col_offset)
+                self.sets[key] = None
+            elif len(node.args) == 1 and isinstance(node.args[0], SET_TRANSFORM):
+                # Set with transformable argument: set([...]), set((...)), etc.
+                arg = node.args[0]
+                key = Offset(node.func.lineno, node.func.col_offset)
                 self.sets[key] = arg
-
         self.generic_visit(node)
 
 
