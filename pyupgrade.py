@@ -338,8 +338,6 @@ def _fix_sets(contents_text):
 
 
 class FindDictsVisitor(ast.NodeVisitor):
-    def __init__(self):
-        self.dicts = {}
 
     def visit_Call(self, node):
         if (
@@ -354,6 +352,8 @@ class FindDictsVisitor(ast.NodeVisitor):
             key = Offset(node.func.lineno, node.func.col_offset)
             self.dicts[key] = arg
         self.generic_visit(node)
+    def __init__(self):
+        self.dicts = {}
 
 
 def _process_dict_comp(tokens, start, arg):
