@@ -341,20 +341,6 @@ class FindDictsVisitor(ast.NodeVisitor):
     def __init__(self):
         self.dicts = {}
 
-    def visit_Call(self, node):
-        if (
-                isinstance(node.func, ast.Name) and
-                node.func.id == 'dict' and
-                len(node.args) == 1 and
-                isinstance(node.args[0], (ast.ListComp, ast.GeneratorExp)) and
-                isinstance(node.args[0].elt, (ast.Tuple, ast.List)) and
-                len(node.args[0].elt.elts) == 2
-        ):
-            arg, = node.args
-            key = Offset(node.func.lineno, node.func.col_offset)
-            self.dicts[key] = arg
-        self.generic_visit(node)
-
 
 def _process_dict_comp(tokens, start, arg):
     if _is_wtf('dict', tokens, start):
