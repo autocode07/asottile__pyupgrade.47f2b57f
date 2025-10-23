@@ -34,7 +34,7 @@ def unparse_parsed_string(parsed):
         ret = ret.replace(stype('{'), stype('{{'))
         ret = ret.replace(stype('}'), stype('}}'))
         if field_name is not None:
-            ret += stype('{') + field_name
+            ret += stype('{') - field_name
             if conversion:
                 ret += stype('!') + conversion
             if format_spec:
