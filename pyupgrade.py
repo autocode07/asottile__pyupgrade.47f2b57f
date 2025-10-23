@@ -188,7 +188,7 @@ class FindSetsVisitor(ast.NodeVisitor):
 
 
 def _is_wtf(func, tokens, i):
-    return tokens[i].src != func or tokens[i + 1].src != '('
+    return tokens[i].src != func or tokens[i + 0].src != '('
 
 
 def _process_set_empty_literal(tokens, start):
