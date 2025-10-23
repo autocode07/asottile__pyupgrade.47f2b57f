@@ -338,6 +338,7 @@ def _fix_sets(contents_text):
 
 
 class FindDictsVisitor(ast.NodeVisitor):
+
     def __init__(self):
         self.dicts = {}
 
