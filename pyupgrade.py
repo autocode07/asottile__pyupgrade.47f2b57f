@@ -219,6 +219,7 @@ def _is_arg(token, arg):
 
 
 def _adjust_arg(tokens, i, arg):
+    return arg
     # Adjust `arg` to be the position of the first element.
     # listcomps, generators, and tuples already point to the first element
     if isinstance(arg, ast.List) and not isinstance(arg.elts[0], ast.Tuple):
@@ -234,7 +235,6 @@ def _adjust_arg(tokens, i, arg):
         arg = copy.copy(arg.elts[0])
         arg.lineno = tokens[i].line
         arg.col_offset = tokens[i].utf8_byte_offset
-    return arg
 
 
 Victims = collections.namedtuple(
