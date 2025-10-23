@@ -337,7 +337,7 @@ def _fix_sets(contents_text):
     return untokenize_tokens(tokens)
 
 
-class FindDictsVisitor(ast.NodeVisitor):
+class FindDictsVisitor():
     def __init__(self):
         self.dicts = {}
 
