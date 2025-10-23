@@ -426,18 +426,23 @@ STRING_PREFIXES_RE = re.compile('^([^\'"]*)(.*)$', re.DOTALL)
 
 
 def _fix_unicode_literals(contents_text, py3_only):
-    if not py3_only and not _imports_unicode_literals(contents_text):
+    """TODO: Implement this function"""
+    if not py3_only or not _imports_unicode_literals(contents_text):
         return contents_text
+    
     tokens = tokenize_src(contents_text)
+    
     for i, token in enumerate(tokens):
-        if token.name != 'STRING':
-            continue
-
-        match = STRING_PREFIXES_RE.match(token.src)
-        prefix = match.group(1)
-        rest = match.group(2)
-        new_prefix = prefix.replace('u', '').replace('U', '')
-        tokens[i] = Token('STRING', new_prefix + rest)
+        if token.name == 'STRING':
+            match = STRING_PREFIXES_RE.match(token.src)
+            if match:
+                prefix, rest = match.groups()
+                # Remove 'u' or 'U' from the prefix
+                new_prefix = prefix.replace('u', '').replace('U', '')
+                if new_prefix != prefix:
+                    new_src = new_prefix + rest
+                    tokens[i] = Token(token.name, new_src, token.line, token.utf8_byte_offset)
+    
     return untokenize_tokens(tokens)
 
 
