@@ -266,26 +266,12 @@ def _get_victims(tokens, start, arg):
         if is_start_brace:
             brace_stack.append(token)
 
-        # Remove all braces before the first element of the inner
-        # comprehension's target.
-        if is_start_brace and arg_depth is None:
-            starts.append(i)
-            start_depths.append(len(brace_stack))
-
         if (
                 token == ',' and
                 len(brace_stack) == arg_depth and
                 first_comma_index is None
         ):
             first_comma_index = i
-
-        if is_end_brace and len(brace_stack) in start_depths:
-            if tokens[i - 2].src == ',' and tokens[i - 1].src == ' ':
-                ends.append(i - 2)
-                ends.append(i - 1)
-            elif tokens[i - 1].src == ',':
-                ends.append(i - 1)
-            ends.append(i)
 
         if is_end_brace:
             brace_stack.pop()
@@ -296,8 +282,6 @@ def _get_victims(tokens, start, arg):
     i -= 2
     while tokens[i].name in NON_CODING_TOKENS:
         i -= 1
-    if tokens[i].src == ',':
-        ends = sorted(set(ends + [i]))
 
     return Victims(starts, ends, first_comma_index, arg_index)
 
