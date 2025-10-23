@@ -374,8 +374,9 @@ def _process_dict_comp(tokens, start, arg):
         tokens.insert(elt_victims.ends[-1] + 1, Token(UNIMPORTANT_WS, ' '))
     for index in reversed(elt_victims.ends):
         del tokens[index]
-    tokens[elt_victims.first_comma_index] = Token('OP', ':')
-    for index in reversed(dict_victims.starts + elt_victims.starts):
+    # Insert a colon after the first element
+    tokens.insert(elt_victims.first_comma_index, Token('OP', ':'))
+    for index in reversed(elt_victims.starts):
         del tokens[index]
     tokens[start:start + 2] = [Token('OP', '{')]
 
