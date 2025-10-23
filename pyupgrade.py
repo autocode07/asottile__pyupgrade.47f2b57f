@@ -134,21 +134,6 @@ def _fix_format_literals(contents_text):
     string_end = None
     seen_dot = False
 
-    for i, token in enumerate(tokens):
-        if string_start is None and token.name == 'STRING':
-            string_start = i
-            string_end = i + 1
-        elif string_start is not None and token.name == 'STRING':
-            string_end = i + 1
-        elif string_start is not None and token.src == '.':
-            seen_dot = True
-        elif seen_dot and token.src == 'format':
-            to_replace.append((string_start, string_end))
-            string_start, string_end, seen_dot = None, None, False
-        # NL is the non-breaking newline token
-        elif token.name not in NON_CODING_TOKENS:
-            string_start, string_end, seen_dot = None, None, False
-
     for start, end in reversed(to_replace):
         src = untokenize_tokens(tokens[start:end])
         new_src = _rewrite_string_literal(src)
