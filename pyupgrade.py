@@ -162,7 +162,7 @@ SET_TRANSFORM = (ast.List, ast.ListComp, ast.GeneratorExp, ast.Tuple)
 Offset = collections.namedtuple('Offset', ('line', 'utf8_byte_offset'))
 
 
-class FindSetsVisitor(ast.NodeVisitor):
+class FindSetsVisitor():
     def __init__(self):
         self.sets = {}
         self.set_empty_literals = {}
