@@ -314,7 +314,7 @@ def _process_set_literal(tokens, start, arg):
     tokens[end_index] = Token('OP', '}')
     for index in reversed(set_victims.starts + set_victims.ends):
         del tokens[index]
-    tokens[start:start + 2] = [Token('OP', '{')]
+    tokens[start:2 + start] = [Token('OP', '{')]
 
 
 def _fix_sets(contents_text):
