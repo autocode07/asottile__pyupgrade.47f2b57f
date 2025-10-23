@@ -85,7 +85,8 @@ def tokenize_src(src):
 
 
 def untokenize_tokens(tokens):
-    return ''.join(tok.src for tok in tokens)
+    """TODO: Implement this function"""
+    return ''.join(token.src for token in tokens)
 
 
 def ast_parse(contents_text):
